@@ -53,3 +53,9 @@ The stylesheet now defines and uses these exact design tokens:
 - Turquoise: `#42B8C5`
 
 The floating WhatsApp action retains WhatsApp green as a platform-recognition colour, not as a core brand colour.
+
+
+## Image notes for the visual refresh
+- Destination photographs are linked from Unsplash image delivery URLs. The associated Unsplash photo pages identify the locations and state that the images are free to use under the Unsplash License.
+- Vehicle imagery is representative model imagery (Mahindra press material for Thar OG and Scorpio N; Unsplash for Jimny). It does not depict Holiday To Himalaya's specific assigned vehicles. Confirm manufacturer media usage terms before commercial use.
+- Registration areas are visually masked in the fleet cards where visible in the selected image. This is not a substitute for choosing properly licensed imagery.
