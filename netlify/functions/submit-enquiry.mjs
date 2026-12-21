@@ -13,18 +13,17 @@ export async function handler(event) {
   if (event.httpMethod !== "POST") return json(405, { error: "Method not allowed" });
   try {
     const body = JSON.parse(event.body || "{}");
-    const required = ["name","phone","email","destination","departure_date","return_date","pickup_city","transport"];
+    const required = ["name","phone","destination","travel_window"];
     for (const field of required) if (!clean(body[field])) return json(400, { error: `Please provide ${field.replaceAll("_"," ")}.` });
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean(body.email, 200))) return json(400, { error: "Please enter a valid email address." });
     if (clean(body.name).length > 120 || clean(body.notes, 2000).length > 2000) return json(400, { error: "One or more fields are too long." });
-    if (body.return_date < body.departure_date) return json(400, { error: "Return date must be on or after departure date." });
-    if (body.consent !== true && body.consent !== "true") return json(400, { error: "Please accept the contact consent to continue." });
+    if (body.departure_date && body.return_date && body.return_date < body.departure_date) return json(400, { error: "Return date must be on or after departure date." });
+    
 
     const reference = `HTH-${Date.now().toString(36).toUpperCase()}`;
     const enquiry = {
-      reference, name: clean(body.name,120), phone: clean(body.phone,40), email: clean(body.email,200),
-      destination: clean(body.destination,120), departure_date: body.departure_date, return_date: body.return_date,
-      flexible_dates: Boolean(body.flexible_dates), pickup_city: clean(body.pickup_city,160),
+      reference, name: clean(body.name,120), phone: clean(body.phone,40), email: null,
+      destination: clean(body.destination,120), travel_window: clean(body.travel_window,160), departure_date: body.departure_date || null, return_date: body.return_date || null,
+      flexible_dates: false, pickup_city: clean(body.pickup_city,160),
       dropoff_city: clean(body.dropoff_city,160), transport: clean(body.transport,160),
       vehicle: clean(body.vehicle,100), adults: Number(body.adults || 1), children: Number(body.children || 0),
       trip_type: clean(body.trip_type,100), accommodation: clean(body.accommodation,160),
@@ -44,10 +43,10 @@ export async function handler(event) {
 
     const lines = [
       `New Holiday To Himalaya enquiry: ${reference}`,
-      `Name: ${enquiry.name}`, `Phone: ${enquiry.phone}`, `Email: ${enquiry.email}`,
-      `Destination: ${enquiry.destination}`, `Dates: ${enquiry.departure_date} to ${enquiry.return_date}`,
-      `Flexible dates: ${enquiry.flexible_dates ? "Yes" : "No"}`, `Pickup: ${enquiry.pickup_city}`,
-      `Drop-off: ${enquiry.dropoff_city || "Not specified"}`, `Transport: ${enquiry.transport}`,
+      `Name: ${enquiry.name}`, `Phone: ${enquiry.phone}`, `Travel window: ${enquiry.travel_window}`,
+      `Destination: ${enquiry.destination}`,
+      `Pickup: ${enquiry.pickup_city || "To be discussed"}`,
+      `Drop-off: ${enquiry.dropoff_city || "Not specified"}`, `Transport: ${enquiry.transport || "To be discussed"}`,
       `Vehicle: ${enquiry.vehicle || "Recommend a vehicle"}`,
       `Travellers: ${enquiry.adults} adults, ${enquiry.children} children`,
       `Trip type: ${enquiry.trip_type}`, `Accommodation: ${enquiry.accommodation}`,
@@ -86,8 +85,8 @@ export async function handler(event) {
             language: { code: process.env.WHATSAPP_TEMPLATE_LANGUAGE || "en" },
             components: [{ type: "body", parameters: [
               { type: "text", text: reference }, { type: "text", text: enquiry.name },
-              { type: "text", text: enquiry.destination }, { type: "text", text: `${enquiry.departure_date} to ${enquiry.return_date}` },
-              { type: "text", text: enquiry.phone }, { type: "text", text: enquiry.pickup_city }
+              { type: "text", text: enquiry.destination }, { type: "text", text: enquiry.travel_window },
+              { type: "text", text: enquiry.phone }, { type: "text", text: enquiry.pickup_city || "To be discussed" }
             ]}]
           }
         })
@@ -97,13 +96,13 @@ export async function handler(event) {
     }
 
     // Customer acknowledgement email (optional until sender domain is verified)
-    if (process.env.RESEND_API_KEY && process.env.CUSTOMER_EMAIL_ENABLED === "true") {
+    if (enquiry.email && process.env.RESEND_API_KEY && process.env.CUSTOMER_EMAIL_ENABLED === "true") {
       const customerResponse = await fetch("https://api.resend.com/emails", {
         method: "POST", headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
         body: JSON.stringify({
           from: process.env.RESEND_FROM_EMAIL || "Holiday To Himalaya <onboarding@resend.dev>",
           to: [enquiry.email], subject: "Your Himalayan trip enquiry has been received",
-          html: `<p>Dear ${esc(enquiry.name)},</p><p>Thank you for contacting Holiday To Himalaya. We have received your enquiry <b>${esc(reference)}</b>.</p><p>Our team will review your preferences and contact you within <b>24 hours</b>.</p><p>Call: 086792 50505<br>Email: info@holidaytohimalaya.com</p><p>Warm regards,<br>Team Holiday To Himalaya</p>`
+          html: `<p>Dear ${esc(enquiry.name)},</p><p>Thank you for contacting Holiday To Himalaya. We have received your enquiry <b>${esc(reference)}</b>.</p><p>Our team will review your preferences and contact you within <b>24 hours</b>.</p><p>Call: 086792 50505<br>Email: info.holidaytohimalaya@gmail.com</p><p>Warm regards,<br>Team Holiday To Himalaya</p>`
         })
       });
       results.customer_email = customerResponse.ok ? "sent" : "failed";
