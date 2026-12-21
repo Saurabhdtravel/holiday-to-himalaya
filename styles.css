@@ -96,3 +96,67 @@
   .social-connect-actions { margin-top: 1.4rem; }
   .social-connect-actions .button { flex: 1 1 100%; justify-content: center; }
 }
+
+/* V5.3 brand and journey refinements */
+.brand { display:inline-flex; align-items:center; text-decoration:none; }
+.brand-logo { display:block; width:clamp(190px, 18vw, 245px); height:auto; max-height:58px; object-fit:contain; object-position:left center; }
+.footer-brand .brand-logo { width:220px; max-height:64px; }
+.hero { min-height:min(780px, 88svh); background-position:center 54%; }
+.hero-content { max-width:720px; }
+.hero h1 { max-width:700px; letter-spacing:-.045em; }
+.hero-copy { max-width:570px; font-size:clamp(1rem,1.4vw,1.15rem); line-height:1.7; }
+.destination-card { min-height:390px; }
+.destination-content { max-width:390px; }
+.season-switch { display:flex; gap:.75rem; flex-wrap:wrap; margin-top:1.5rem; }
+.season-tab { min-height:54px; padding:.9rem 1.2rem; border:1px solid rgba(16,24,32,.2); border-radius:999px; background:#fff; color:#101820; font:inherit; font-weight:700; cursor:pointer; }
+.season-tab.active { background:#101820; color:#fff; border-color:#101820; box-shadow:0 8px 24px rgba(16,24,32,.14); }
+.route-panel[hidden], .wizard-panel[hidden] { display:none !important; }
+.route-map-card { scroll-margin-top:100px; }
+.trip-wizard { padding:clamp(1.2rem,3vw,2rem); }
+.wizard-progress { margin-bottom:1.6rem; }
+.wizard-progress-top { display:flex; justify-content:space-between; gap:1rem; color:#101820; font-size:.9rem; }
+.wizard-track { height:6px; border-radius:99px; background:#dce6eb; overflow:hidden; margin:.65rem 0 .7rem; }
+.wizard-track span { display:block; height:100%; width:33.333%; background:#42B8C5; border-radius:99px; transition:width .25s ease; }
+.wizard-step-names { display:flex; justify-content:space-between; color:#687785; font-size:.78rem; }
+.wizard-step-names .active { color:#101820; font-weight:800; }
+.wizard-panel { border:0; padding:0; margin:0; min-width:0; }
+.wizard-panel legend { font-family:Manrope,sans-serif; font-size:clamp(1.25rem,2vw,1.65rem); font-weight:800; margin-bottom:.4rem; }
+.wizard-intro { color:#687785; margin:0 0 1.25rem; line-height:1.6; }
+.wizard-actions { display:flex; justify-content:space-between; gap:1rem; margin-top:1.5rem; }
+.wizard-actions .button { min-height:48px; }
+.stay-note { border-left:3px solid #42B8C5; background:#edf5f7; padding:1rem 1.1rem; margin:1rem 0; border-radius:0 10px 10px 0; }
+.stay-note p { margin:.35rem 0 0; color:#536a74; line-height:1.6; font-size:.92rem; }
+.social-connect { margin-top:0; }
+@media (max-width:760px) {
+  .brand-logo { width:178px; max-height:48px; }
+  .hero { min-height:760px; min-height:88svh; background-position:58% center; }
+  .hero-content { padding-top:5rem; padding-bottom:5rem; }
+  .destination-card { min-height:330px; }
+  .season-switch { display:grid; grid-template-columns:1fr 1fr; }
+  .season-tab { width:100%; padding:.8rem .65rem; font-size:.88rem; }
+  .wizard-actions { flex-direction:column-reverse; }
+  .wizard-actions .button { width:100%; justify-content:center; }
+}
+
+/* V5.4 concise callback form and recognizable social/contact marks */
+.concise-form { display:grid; gap:1rem; }
+.concise-form .form-kicker { color:#42B8C5; font-size:.75rem; font-weight:800; letter-spacing:.12em; margin:0 0 .2rem; }
+.concise-form label { display:grid; gap:.45rem; font-weight:650; }
+.concise-form input, .concise-form select { width:100%; min-height:50px; border:1px solid #cbd6dc; border-radius:9px; padding:.8rem .9rem; font:inherit; background:#fff; color:#101820; }
+.form-reassurance { color:#536a74; font-size:.9rem; line-height:1.55; margin:.2rem 0; }
+.social-icon-link { display:inline-flex; align-items:center; gap:.6rem; color:inherit; text-decoration:none; font-weight:700; padding:.7rem .95rem; border:1px solid rgba(255,255,255,.28); border-radius:999px; }
+.social-icon-link svg { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.youtube-link svg rect { fill:#e62117; stroke:#e62117; }
+.youtube-link svg path { fill:white; stroke:white; }
+.instagram-link svg { stroke:#d76b9a; }
+.email-link svg { stroke:#77c9e8; }
+.floating-whatsapp { display:grid; place-items:center; width:58px; height:58px; border-radius:50%; background:#25D366; color:#fff; box-shadow:0 8px 26px rgba(0,0,0,.22); }
+.floating-whatsapp svg { width:34px; height:34px; fill:currentColor; }
+.contact-mini { display:flex; flex-wrap:wrap; gap:.8rem; align-items:center; }
+.contact-mini span { flex-basis:100%; }
+.contact-mini a { display:inline-flex; align-items:center; gap:.4rem; }
+
+/* V5.6: compact hero process; remove redundant promotional sections */
+.hero-how{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:27px;padding:15px 18px;max-width:690px;background:rgba(10,24,31,.62);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(7px);color:#edf5f7;font-size:11px;letter-spacing:.15px}
+.hero-how span{display:flex;align-items:center;gap:8px}.hero-how b{color:var(--glacier-blue);font:800 12px Manrope}.hero-how i{font-style:normal;color:var(--glacier-blue)}
+@media(max-width:520px){.hero-how{gap:9px 12px;margin-top:22px;padding:12px;font-size:10px}.hero-how i{display:none}.hero-how span{flex:1 1 100%}}

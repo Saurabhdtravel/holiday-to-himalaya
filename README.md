@@ -73,3 +73,46 @@ The floating WhatsApp action retains WhatsApp green as a platform-recognition co
 3. Confirm that the business email address shown on the site is active.
 4. Test the enquiry form from a logged-out browser and confirm Netlify access control is not blocking public submissions.
 5. Review actual accommodation partners and describe each property's facilities accurately; “3-star-equivalent” is a comfort description, not a formal hotel star rating.
+\n\n## V5.3 UX refinements\n- Added the supplied Holiday To Himalaya logo asset in `assets/holiday-to-himalaya-logo.png`.\n- Consolidated route selection into one Summer/Winter selector; each selected route exposes its own Google Maps link.\n- Replaced the long enquiry form with a three-step guided planner while preserving backend field names.\n- Removed redundant custom-trip promotional section and repeated gallery image.\n
+
+## V5.4 concise enquiry flow
+- Replaced the long multi-step enquiry with five fields: name, mobile/WhatsApp, destination, travel window and indicative per-person budget.
+- Email collection removed; callback/WhatsApp is the primary follow-up channel.
+- Added recognizable WhatsApp, Instagram, YouTube and email icon artwork.
+- Removed repeated hero/destination links that all redirected to the same enquiry form; retained one primary navigation CTA and direct contact options.
+- Run the V5.4 migration statements in `supabase-schema.sql` before deploying so email and date fields can be optional and `travel_window` is stored.
+
+
+## V5.6 streamlined visitor journey
+- Removed the standalone Packages & Budget section; budget remains an optional field in the short enquiry form.
+- Moved the three-step explanation into the hero area.
+- Removed the separate How It Works section, duplicate trust strip, large social promotion block and secondary non-Himalayan trips promotion.
+- Simplified the header and footer navigation to focus on destinations, Spiti, fleet and enquiry.
+- Main conversion remains the short form, which saves the enquiry and then opens WhatsApp for the visitor to send the details to the team.
+
+
+## V5.7 pre-launch cleanup
+- Corrected the enquiry form helper label to reflect five fields (four required, one optional).
+- Added one prominent primary trip-planning action to the hero.
+- Standardised the public/business email address to info.holidaytohimalaya@gmail.com in configuration examples and notification copy.
+- Updated WhatsApp Cloud API template parameters to use the new travel-window field and a safe pickup fallback.
+- Corrected SQL newline formatting and made legacy optional trip fields nullable in the base schema as well as the migration.
+
+
+## V5.8 SEO and discovery update
+- Updated homepage title, description, H1 and social preview metadata for private Himalayan 4x4 journeys and Spiti relevance.
+- Added dedicated landing pages: `/spiti-4x4-tour/`, `/winter-spiti-4x4/`, `/private-spiti-tour/`.
+- Added six original planning guides under `/guides/` and a guides index.
+- Added internal links from the homepage to the landing pages and guides without adding another enquiry form.
+- Added canonical URLs, page-specific titles/descriptions, Open Graph/Twitter metadata, breadcrumb structured data and TravelAgency JSON-LD.
+- Added `robots.txt`, `sitemap.xml`, a branded 1200x630 social preview image, and privacy/terms information pages.
+- All route and vehicle claims are qualified by availability, season and actual suitability. No unverified reviews, pricing, fixed departures, emergency support or safety equipment claims were added.
+
+## V5.8 launch and SEO setup
+1. Confirm the domain resolves to `https://holidaytohimalaya.com/` (the canonical domain used in this build). If the production domain differs, update canonical URLs, sitemap, robots and JSON-LD before deployment.
+2. Deploy, then open `/robots.txt` and `/sitemap.xml` to verify they are publicly reachable.
+3. Set up Google Search Console, verify domain ownership via DNS, and submit `https://holidaytohimalaya.com/sitemap.xml`.
+4. Configure/verify the Google Business Profile using the real business details and service-area settings. Do not add a public residential address unless customers are received there.
+5. Replace illustrative vehicle photos with actual fleet images when available and add genuine customer reviews only after permission.
+6. Review the privacy and terms pages against actual operations; add the final written payment/cancellation policy before accepting payments.
+7. Run Rich Results Test / Schema Markup Validator and mobile checks after deployment. Search ranking is not guaranteed; monitor Search Console impressions, clicks and queries over time.
