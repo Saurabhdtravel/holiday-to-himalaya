@@ -59,3 +59,17 @@ The floating WhatsApp action retains WhatsApp green as a platform-recognition co
 - Destination photographs are linked from Unsplash image delivery URLs. The associated Unsplash photo pages identify the locations and state that the images are free to use under the Unsplash License.
 - Vehicle imagery is representative model imagery (Mahindra press material for Thar OG and Scorpio N; Unsplash for Jimny). It does not depict Holiday To Himalaya's specific assigned vehicles. Confirm manufacturer media usage terms before commercial use.
 - Registration areas are visually masked in the fleet cards where visible in the selected image. This is not a substitute for choosing properly licensed imagery.
+
+## V5 experience updates
+- Editorial hero treatment and stronger journey-led copy.
+- Route map selector with Spiti summer, Spiti winter and custom start/end map options. Maps open in Google Maps; route access remains subject to local conditions.
+- Budget-led trip positioning: itinerary, trip length, vehicle, accommodation and inclusions can be adjusted to the traveller's budget.
+- Clear accommodation expectations for remote Spiti: suitable local stays, often around a 3-star-equivalent comfort standard where available; no promise of five-star inventory.
+- Improved handling of non-JSON and unauthorised enquiry responses so a Netlify HTML error is not shown as a JSON parsing error.
+
+## Before publishing V5
+1. Confirm the map links and route stops in Google Maps, especially seasonal routes and current road access.
+2. Replace representative fleet photos with photographs of the actual company vehicles when available.
+3. Confirm that the business email address shown on the site is active.
+4. Test the enquiry form from a logged-out browser and confirm Netlify access control is not blocking public submissions.
+5. Review actual accommodation partners and describe each property's facilities accurately; “3-star-equivalent” is a comfort description, not a formal hotel star rating.
